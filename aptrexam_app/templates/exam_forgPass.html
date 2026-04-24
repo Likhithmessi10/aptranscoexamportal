@@ -1,0 +1,104 @@
+{% load static %}
+<DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam | Dashboard</title>
+
+    <!-- Bootstrap 5 links -->
+    <link href="{% static 'assets/bootstrap-5.2.1-dist/css/bootstrap.css'%}" rel="stylesheet">
+
+    
+
+    <link rel="stylesheet" href="{% static 'css/examLogin.css'%}">
+    <link rel="stylesheet" href="{% static 'css/newStyles.css'%}">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-12">
+                <p class="fs-4 fw-bold text-center"><img src="{% static 'img/iconLogo/multi-color-logo-1.png'%}" alt="APTRANSCO"
+                    width="50" height="50" />Transmission Corporation of AP Limited</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid mt-5">
+        <div class="row">
+
+            <div class="col-sm-3 mt-5"></div>
+
+            <div class="col-sm-2 mt-5">
+                <img class="img-fluid" src="{% static 'img/exams/loginDB-topSection.svg'%}" alt="Dashboard image"
+                    style="opacity: 0.8;">
+            </div>
+
+            <div class="col-md-3">
+
+                <div class="shadow-light custom-div border border-1 border-success">
+                    <h5 class="text-start ms-4 mt-1 pt-2 fw-bold">Forgot Password</h5>
+                    <div>
+                    <form  class = "mx-3" method = "POST" novalidate action="" >
+                        {%csrf_token%}
+                        <!--h2 class="text-center mb-4" style="text-align: center; color: black;">Login</h2-->
+                        {{form.userid.errors}} 
+                        <label for="userid">UID Number</label>
+                        <div class="input-group mb-3">
+                            
+                            <span class="input-group-text"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+                                    <path
+                                        d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                                </svg></span>
+                               
+                                
+                                       {{form.userid}} 
+                        </div>
+
+                        
+                        
+
+                        <!--Captcha-->
+                        {{form.captcha.errors}} 
+                        <div class="input-group mb-3 ms-2">
+                            
+                            {{form.captcha}}
+                        </div>
+
+                        <!-- Sign In Button -->
+                        <button type = "submit" class="w-50 btn btn-secondary btn-custom" style="margin-left: 30%;" name = "reset" >SUBMIT</button>
+                        
+                    </form>
+                </div>
+                <div class = "my-3">
+                    <a class = "float-center" href="../"><h5>Login</h5></a>
+                </div>
+                </div>
+                
+            </div>
+            <div class="col-sm-5 mt-2">
+                
+            </div>
+            
+        </div>
+        <div class="d-flex justify-content-center">
+            <!--p></p-->
+            {% if resp.typ == '1' %}
+            <p style="color:green;font-weight: bold;">{{resp.msg}}</p>
+            {% endif %}
+            {% if resp.typ == '0' %}
+            <p style="color:red;font-weight: bold;">{{resp.msg}}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    
+</body>
+
+</html>

@@ -1,0 +1,308 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="shortcut icon" href="{% static 'img/iconLogo/multi-color-logo-1.ico'%}" type="image/x-icon">
+        <title>Exam | Add User</title>
+    
+    
+        <!-- Bootstrap 5 links -->
+        <link href="{% static 'assets/bootstrap-5.2.1-dist/css/bootstrap.css'%}" rel="stylesheet">
+        
+    
+        <link rel="stylesheet" href="{% static 'css/newStyles.css'%}">
+        <link rel="stylesheet" href="{% static 'css/examHome.css'%}">
+        <link rel="stylesheet" href="{% static 'css/resize.css'%}">
+    
+    
+    </head>
+
+<body>
+
+    <!--TOP NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-sm bg-light shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><img src="{% static 'img/iconLogo/multi-color-logo-1.png'%}" alt="APTRANSCO"
+                    width="50" height="50" /></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+      
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+      
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="#">Home</a>
+                    </li>
+                    {% if role_id == '0'%}
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="exam_manage">Training Assessment</a>
+                    </li>
+                    {% endif %}
+                    {% if role_id == '2'%}
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="result_exm">Result</a>
+                    </li>
+                    {% endif %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="quest_add">Question Bank</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="#">Users</a>
+                    </li>
+                    
+      
+                    
+                </ul>
+      
+                <div class="d-flex justify-content-end">
+                    <ul class="navbar-nav me-auto mb-2 mb-md-0 d-flex justify-content-end">
+      
+                        <li>
+                            <div class="me-3" id="userDetails">
+                                <ul>
+                                    <li style="font-size: 0.7rem;">{{udt.user_name}}</li>
+                                    <li style="font-size: 0.6rem;">{{udt.designation_id}}</li>
+                                </ul>
+                            </div>
+                        </li>
+      
+      
+                        <!-- Profile Dropdown -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" role="button">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    class="bi bi-person-circle" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+                                    <path fill-rule="evenodd"
+                                        d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
+                                </svg>
+                            </a>
+      
+                        </li>
+      
+                        <li class="nav-item"><a class="nav-link" href="#">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                    class="bi bi-gear" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
+                                    <path
+                                        d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
+                                </svg>
+                            </a></li>
+                        <li>
+                            <div class="mt-1" id="logout">
+                                <a href="logout_exam" style="text-decoration: none; font-size: 0.7rem; font-weight: 600;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                        class="bi bi-power" viewBox="0 0 16 16">
+                                        <path d="M7.5 1v7h1V1h-1z" />
+                                        <path
+                                            d="M3 8.812a4.999 4.999 0 0 1 2.578-4.375l-.485-.874A6 6 0 1 0 11 3.616l-.501.865A5 5 0 1 1 3 8.812z" />
+                                    </svg>
+                                    Logout</a>
+                            </div>
+                        </li>
+      
+                    </ul>
+                </div>
+      
+             
+      
+            </div>
+        </div>
+    </nav>
+
+    <div id="sidebar">
+
+        <div class="d-flex justify-content-end">
+            <a href="javascript:void(0)" id="expandSR" class="closebtn" onclick="openNav()"
+            style="text-decoration: none;">⬅️</a>
+            <a href="javascript:void(0)" id="collapseSR" class="closebtn" onclick="closeNav()"
+            style="text-decoration: none;">➡️</a>
+        </div>
+        <div class="container-fluid" id="addModule">
+
+                <div class="">
+                    <div class="bg-light transco-form shadow mt-3 border border-success rounded border-opacity-25">
+    
+                        <form class="row g3 mx-3 my-5" method = "POST" novalidate id="questionPaper" >
+                            {%csrf_token%}
+                            <div class="col-sm-12">
+                                
+                                <h4 class="text-center">Add&nbsp;{{role}}</h4>
+                                
+                               
+                                {% if exm_name != ''%}
+                                <h4 class="text-center">for&nbsp;{{exm_name}}</h4>
+                                {%endif%}
+                                
+    
+                            </div>
+    
+                            <div class="col-sm-12 mb-3">
+                                {{form.user_name.errors}} 
+                                <label for={{form.catrgy_id.id_for_label}}>Name <span id="name"></span> </label>
+                                {{form.user_name}}
+                            </div>
+    
+                            <div class="col-sm-4">
+                                {{form.comp_id.errors}} 
+                                <label for={{form.comp_id.id_for_label}}>Company</label>
+                                {{form.comp_id}}
+                            </div>
+    
+                            <div class="col-sm-4">
+                                {{form.user_id.errors}} 
+                                <label for={{form.user_id.id_for_label}}>I.D. Number</label>
+                                {{form.user_id}}
+                            </div>
+    
+                            <div class="col-sm-4 mb-3">
+                                {{form.designation_id.errors}} 
+                                <label for={{form.designation_id.id_for_label}}>Designation</label>
+                                {{form.designation_id}}
+                            </div>
+                            {% if role == 'User' %}
+                            <div class="col-sm-4">
+                                {{form.role_id.errors}} 
+                                <label for={{form.role_id.id_for_label}}>User Role</label>
+                                {{form.role_id}}
+                            </div>
+                            {%endif%}
+                            <div class="col-sm-4 mb-3">
+                                {{form.mobile_num.errors}} 
+                                <label for={{form.mobile_num.id_for_label}}>Mobile No</label>
+                                {{form.mobile_num}}
+                            </div>
+    
+                            
+    
+                            
+    
+                            <div class="col-sm-4">
+                                {{form.mail_id.errors}} 
+                                <label for={{form.mail_id.id_for_label}}>E Mail</label>
+                                {{form.mail_id}}
+                            </div>
+    
+                            
+    
+                            
+                           
+    
+                            <div class="btn-container mt-3 mb-3">
+                                <button class="btn btn-sm btn-secondary mt-3 w-25 btn-center">Save</button>
+                            </div>
+    
+                            <small style = "color: green;">{{msg}}</small>
+    
+                        </form>
+                    </div>
+                </div>
+                <div class="col-2"></div>
+
+        </div>
+        <div id="dragbar"></div>
+    </div>
+ 
+    <div id="main">
+        <div class="table-responsive bg-light" style="height: 540px;">
+            <h6 class="text-center sticky-top bg-light">{{role}}&nbsp;List</h6>
+            <form method='post' action='#'>
+                {%csrf_token%}
+            <table class="table table-striped table-sm text-center">
+                <thead class="bg-light sticky-top-3">
+                    <tr>
+                        <th>S No</th>
+                        <th>user id</th>
+                        <th>Name</th>
+                        <th>Designation</th>
+                        <th>Mobile No.</th>
+                        <th>User Pass</th>
+                        
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody class="popup-rows">          
+                    {% for c in qdt %}
+                        <tr>
+                        <td class="text-center">{{c.sno}}</td>
+                        <td>{{c.user_id}}</td>
+                        <td>{{c.user_name}}</td>
+                        <td>{{c.designation_id}}</td>
+                        <td>{{c.mobile_num}}</td>
+                        <td>{{c.user_paswd}}</td>
+                        <td>
+                            <button class="btn" type = "submit" name = {{c.ed_id}}>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                                <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
+                                </svg>
+                            </button>
+                        </td>
+                        <td>
+                            <button class="btn" type = "submit" name = {{c.del_id}}>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                    <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                                  </svg>
+                            </button>
+                        </td>              
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </form>
+          </div>
+
+          <!-- ========= NOTIFICATIONS =========== -->
+          <div aria-live="polite" aria-atomic="true" class="position-relative">
+
+            <div class="toast-container  position-fixed bottom-0 end-0 p-3">
+                <!-- ====== TOAST-1 ======== -->
+                <div id="liveToast5" class="toast align-items-center text-bg-dark">
+                    <div class="d-flex">
+                    <div class="toast-body">
+                        User Saved successfully.
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+
+                <!-- ====== TOAST-1 ======== -->
+                <div id="liveToast6" class="toast align-items-center text-bg-dark">
+                    <div class="d-flex">
+                    <div class="toast-body">
+                        User deleted successfully.
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ========================== SCRIPT TAGS =================================-->
+    
+
+    <script src="{% static 'js/setupExam.js'%}"></script>
+
+    <script src="{% static 'js/optrDBresize.js'%}"></script>
+    <script src="{% static 'assets/bootstrap-5.2.1-dist/js/bootstrap.js'%}"></script>
+    <script src="{% static 'js/adminPaper.js'%}"></script>
+    
+</body>
+
+</html>

@@ -1,0 +1,223 @@
+{% load static %}
+<DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam | Dashboard</title>
+
+    <!-- Bootstrap 5 links -->
+    <link href="{% static 'assets/bootstrap-5.2.1-dist/css/bootstrap.css'%}" rel="stylesheet">
+
+    
+
+    <link rel="stylesheet" href="{% static 'css/examLogin.css'%}">
+    <link rel="stylesheet" href="{% static 'css/newStyles.css'%}">
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', (event) => {
+        var passwordField = document.getElementById('id_passwd');
+    
+        // Disable paste event
+        passwordField.addEventListener('paste', function(e) {
+            e.preventDefault();
+            alert('Pasting is not allowed in the password field.');
+        });
+    });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script>
+        function encryptPassword() {
+            var password = document.getElementById("id_passwd").value;
+            var key = "LefjQ2pEXmiy/nNZvEJ43i8hJuaAnzbA1Cbn1hOuAgA="; // Example encryption key (should be securely generated)
+            var derived_key = CryptoJS.enc.Base64.parse(key);
+            var iv = CryptoJS.enc.Utf8.parse("1020304050607080");
+            var encryptionOptions = {
+                        iv: iv,
+                        mode: CryptoJS.mode.CBC
+                    };
+            //var encryptedPassword = CryptoJS.AES.encrypt(password, key);
+            document.getElementById("id_passwd").value = CryptoJS.AES.encrypt(password, derived_key, encryptionOptions).toString();
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-12">
+                <p class="fs-4 fw-bold text-center"><img src="{% static 'img/iconLogo/multi-color-logo-1.png'%}" alt="APTRANSCO"
+                    width="50" height="50" />Transmission Corporation of AP Limited</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container-fluid mt-2">
+        <div class="row">
+
+            <div class="col-sm-7">
+
+                <div class="container">
+
+                    <div class="row g-3 d-flex justify-content-center">
+
+                        <p class="fs-4 fw-bold text-center space-between sub-head">TRAINING ASSESSMENT</p>
+
+                        <div class="col-6 col-md-4">
+                            <div class="dashboard-col shadow-light">
+                                <p>Current Month </p>
+                                <div class="row d-flex mt-0">
+                                    <div class="col-6"><img src="{% static 'img/exams/assessment.svg'%}" alt="Dashboard image" width="100" height="70"></div>
+                                    <div class="col-6"><p class="fs-4 fw-bold ms-1">{{cnts.cm_cnt}}</p></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="dashboard-col shadow-light">
+                                <p>Planned </p>
+                                <div class="row d-flex mt-0">
+                                    <div class="col-6"><img src="{% static 'img/exams/mocktest.svg'%}" alt="Dashboard image" width="100" height="70"></div>
+                                    <div class="col-6"><p class="fs-4 fw-bold ms-3">{{cnts.pl_cnt}}</p></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <div class="dashboard-col shadow-light">
+                                <p>Completed </p>
+                                <div class="row d-flex">
+                                    <div class="col-6"><img class="" src="{% static 'img/exams/completedTrainings3.png'%}" alt="Dashboard image" width="80"
+                                        height="70"></div>
+                                    <div class="col-6"><p class="fs-4 fw-bold ms-3">{{cnts.cmpl_cnt}}</p></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--div class="col-6 col-md-4">
+                            <div class="dashboard-col shadow-light">
+                                <p>Results</p>
+                                <div class="row d-flex">
+                                    <div class="col-6"><img src="{% static 'img/exams/results.svg'%}" alt="Dashboard image" width="100" height="70"></div>
+                                    <div class="col-6"><p class="fs-4 fw-bold ms-3">1</p></div>
+                                </div>
+                            </div>
+                        </div-->
+                        
+                        <div class="col-6 col-md-4">
+                            <div class="dashboard-col shadow-light">
+                                <p>Total </p>
+                                <div class="row d-flex">
+                                    <div class="col-6"><img src="{% static 'img/exams/completedTrainings3.png'%}" alt="Dashboard image" width="80"
+                                        height="70"></div>
+                                    <div class="col-6"><p class="fs-4 fw-bold ms-3">{{cnts.t_cnt}}</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-2 mt-5">
+                <img class="img-fluid" src="{% static 'img/exams/loginDB-topSection.svg'%}" alt="Dashboard image"
+                    style="opacity: 0.8;">
+            </div>
+
+            <div class="col-md-3">
+                <div class="shadow-light custom-div border border-1 border-success">
+                    <h5 class="text-start ms-4 mt-1 pt-2 fw-bold">Login</h5>
+                    <form  class = "mx-3" method = "POST" novalidate onsubmit="encryptPassword()" >
+                        {%csrf_token%}
+                        <!--h2 class="text-center mb-4" style="text-align: center; color: black;">Login</h2-->
+                        {{form.userid.errors}} 
+                        <label for="userid">UID Number</label>
+                        <div class="input-group mb-3">
+                            
+                            <span class="input-group-text"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" fill="currentColor" class="bi bi-person-fill" viewBox="0 0 16 16">
+                                    <path
+                                        d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1H3zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                                </svg></span>
+                               
+                                
+                                       {{form.userid}} 
+                        </div>
+
+                        
+                        {{form.passwd.errors}}
+                        <label for="passwd">Password</label>
+                        <div class="input-group mb-3">
+                             
+                            <span class="input-group-text"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                    height="16" fill="currentColor" class="bi bi-key-fill" viewBox="0 0 16 16">
+                                    <path
+                                        d="M3.5 11.5a3.5 3.5 0 1 1 3.163-5H14L15.5 8 14 9.5l-1-1-1 1-1-1-1 1-1-1-1 1H6.663a3.5 3.5 0 0 1-3.163 2zM2.5 9a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
+                                </svg></span>
+                                {{form.passwd}}
+                        </div>
+
+                        <!--Captcha-->
+                        {{form.captcha.errors}} 
+                        <div class="input-group mb-3 ms-2">
+                            
+                            {{form.captcha}}
+                        </div>
+
+                        <!-- Sign In Button -->
+                        <button type = "submit" class="w-50 btn btn-secondary btn-custom" style="margin-left: 30%;" >Sign In</button>
+                        <div class = "my-3">
+                            <a class = "float-end" href="forg_pass">Forgot Password</a>
+                        </div>
+                    </form>
+
+                </div>
+
+                <div class="d-flex justify-content-right">
+                    <!--p></p-->
+                    <p style="color:red;"><small>{{resp.msg}}</small></p>
+                </div>
+            </div>
+
+         
+        </div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-3">
+                <img class="img-center" src="{% static 'img/exams/assessment.svg'%}" alt="Dashboard image" width="200" height="180">
+            </div>
+            <div class="col-sm-9">
+                <div class="table-responsive" style="height: 170px;">
+                <table class="table table-striped table-sm mt-3 table-responsive table-style1" >
+                    <thead class="sticky-top" style="background-color: #D9D9D9;">
+                        <tr>
+                            
+                            <th>Training Assessment Name</th>
+                            <th>Date</th>
+                            <th>Start Time</th>
+                            <th>End Time</th>
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for e in edt%}
+                        <tr>
+                            
+                            <td>{{e.enm}}</td>
+                            <th>{{e.dat}}</th>
+                            <th>{{e.ftm}}</th>
+                            <th>{{e.ttm}}</th>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

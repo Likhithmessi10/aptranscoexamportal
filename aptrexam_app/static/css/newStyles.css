@@ -1,0 +1,296 @@
+.bg-blue-transco {
+    background-color: #1E84E4 !important; /*hover color #2779c5*/
+    color: white;
+}
+.bg-blue-light {
+    background-color: #D9E1F2 !important;
+}
+.bg-green-light {
+    background-color: #C6E0B4 !important;
+}
+.bg-orange-light {
+    background-color: #FCE4D6 !important;
+}
+.bg-bisque-light {
+    background-color: #FFF2CC !important;
+}
+.bg-grey-light {
+    background-color: #D9D9D9 !important;
+}
+.btn-custom {
+    background-color: #1E84E4;
+    color: white;
+}
+/*================= SHADOWS ================================*/
+.shadow-light {
+    box-shadow: 0.15rem 0.15rem 0.25rem rgba(0, 0, 0, 0.250);
+}
+.shadow-medium {  
+    box-shadow: 0.25rem 0.25rem 0.5rem rgba(0, 0, 0, 0.250);
+}
+
+/*====================== TABLES =============================*/
+.sticky-top-2 {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 40px;
+    z-index: 1020;
+}
+.sticky-top-3 {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 18px;
+    z-index: 1020;
+}
+.table-style1 {
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+/* TABLE POP-UP ROWS */
+.popup-rows tr {
+    border-bottom: 1px solid rgb(180, 180, 180);
+    padding: 20px 30px;
+    transition-property: transform, box-shadow;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-in-out;
+}
+.popup-rows tr:hover {
+    transform: scale(1.01, 1.01);
+    box-shadow: 2px 2px 5px #868686;
+}
+
+.popup-rows a {
+    text-decoration: none;
+    color: black;
+}
+/*====================== TABULAR BUTTONS 1 =============================*/
+.button-tabs li.nav-item {   /*apply this class to ul*/
+    margin-right: 1rem;
+    margin-top: 0.5rem;
+}
+
+.button-tabs button {
+    font-size: 0.6rem;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;    
+    border-radius: 0.1rem;
+}
+.button-tabs button.nav-link {
+    border-radius: 0;
+    background-color: #f2f2f2;
+}
+
+.button-tabs button.nav-link.active {
+    background-color: #1E84E4;
+    color: white;
+}
+
+/*===============================TABULAR BUTTONS 2 ================================*/
+.button-tabs-2 li.nav-item {   /*apply this class to ul*/
+    margin-right: 1rem;
+    margin-top: 0.5rem;
+}
+
+.button-tabs-2 button {
+    color: black;
+    width: 4rem;
+    margin-top: 0.5rem;
+    font-size: 0.6rem;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;    
+    border-radius: 0.1rem;
+    box-shadow: 0.15rem 0.15rem 0.25rem rgba(0, 0, 0, 0.250);
+}
+.button-tabs-2 button.nav-link {
+    border-radius: 0;
+    background-color: #f2f2f2;
+}
+
+.button-tabs-2 button.nav-link.active {
+    background-color: #1E84E4;
+    color: white;
+}
+
+/*======================BUTTON TABS WITH ANCHOR TAG ================================*/
+.button-tabs-2 li.nav-item {   /*apply this class to ul*/
+    margin-right: 1rem;
+    margin-top: 0.5rem;
+}
+
+.button-tabs-2 a {
+    color: black;
+    width: 4rem;
+    margin-top: 0.5rem;
+    font-size: 0.6rem;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;    
+    border-radius: 0.1rem;
+    box-shadow: 0.15rem 0.15rem 0.25rem rgba(0, 0, 0, 0.250);
+}
+.button-tabs-2 a.nav-link {
+    border-radius: 0;
+    background-color: #f2f2f2;
+}
+
+.button-tabs-2 a.nav-link.active {
+    background-color: #1E84E4;
+    color: white;
+}
+/*================================== TOOL BAR (tobe applied on ul element) =========================*/
+.toolbar li.nav-item {
+    margin-right: 1rem;
+}
+.toolbar button {
+    font-size: 0.6rem;
+    padding-left: 0.3rem;
+    padding-top: 0.1rem;
+    padding-bottom: 0.1rem;
+    padding-right: 0.3rem;
+    border-radius: 0.1rem;
+}
+.toolbar button.nav-link.active {
+    background-color: rgb(255, 255, 255);
+    color: black;
+}
+/*====================== FORMS ========================================*/
+
+div.transco-form label {
+    font-family: "Ubuntu", sans-serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: #858585;
+    background-size: 10px 6px;
+    padding-right: 0px;
+}
+div.transco-form .form-select {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #323232;
+    background-size: 10px 6px;
+    padding-right: 12px;    
+}
+
+div.transco-form ul {
+    list-style-type: none;
+}
+
+div.transco-form li {
+    margin-bottom: 0.5rem;
+}
+
+input.input-small, select.input-small {
+    height: 2rem;
+}
+
+select.input-micro, input.input-micro {
+    width: 40px; 
+    height: 15px;
+}
+
+.label-text-sm-bold {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: #1e1e1e;
+}
+
+.label-text-micro-bold {
+    font-size: 0.5rem;
+    font-weight: 500;
+    color: #1e1e1e;
+}
+
+input[type='text'], input[type='date'], input[type='number'], textarea.form-control { 
+    font-size: 0.8rem;
+    font-weight: 500;  
+    border: solid 1px rgb(200, 200, 200);  
+}
+
+.text-micro-bold {
+    font-size: 0.6rem; 
+    font-weight: 500;
+}
+
+.form-control-1 {
+    display: block;
+    width: 100%;
+    font-size: 0.6rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border-radius: 0.25rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  }
+
+
+
+
+
+/*============= INPUT TYPE NUMBER HIDDEN ARROWS =================== */
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+
+/*==============================CUSTOM DIV EXAM LOGIN PAGE ========*/
+
+
+
+a.btn-custom {
+    margin-top: 1rem;;
+    margin-left: 25%;
+    margin-right: 25%;
+    font-size: 0.8rem;    
+}
+
+.login-help a {
+    font-size: 0.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*============================================= TO BE CHECKED ========================================*/
+/*Contained in admindb.css*/
+.new-order-form {
+    font-size: 0.8rem;
+    font-weight: 600;
+}

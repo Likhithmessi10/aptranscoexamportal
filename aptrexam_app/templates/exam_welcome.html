@@ -1,0 +1,162 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="{% static 'img/iconLogo/multi-color-logo-1.ico'%}" type="image/x-icon">
+    <title>User | Assessment</title>
+
+
+    <!-- Bootstrap 5 links -->
+    <link href="{% static 'assets/bootstrap-5.2.1-dist/css/bootstrap.css'%}" rel="stylesheet">
+        
+    
+    <link rel="stylesheet" href="{% static 'css/newStyles.css'%}">
+
+</head>
+
+<body>
+
+    <!--TOP NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg bg-light border border-bottom-2 py-0">
+
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><img src="{% static 'img/iconLogo/multi-color-logo-1.png'%}" alt="APTRANSCO"
+                width="50" height="50" /></a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+      
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      
+                <ul class="navbar-nav nav-menu-text">
+      
+                    
+                    
+      
+                    <!--li class="nav-item">
+                        <a class="nav-link" href="mockTest.html">Mock Test</a>
+                    </li-->
+
+                    
+                </ul>
+      
+                <ul class="navbar-nav navbar-text ms-md-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active " aria-current="page" href="quest_paper">Examination</a>
+                    </li>
+                    <li class="nav-item nav-user-text"> <a href="#" class="nav-link">
+                         <b>{{udt.user_name}}</b> <br> <small><b>{{udt.designation_id}}</b></small></a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" role="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-person-circle" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+                                <path fill-rule="evenodd"
+                                    d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
+                            </svg>
+                        </a>
+  
+                    </li>  
+                    <li class="nav-item"><a class="nav-link" href="#">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-gear" viewBox="0 0 16 16">
+                                <path
+                                    d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
+                                <path
+                                    d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        
+                            <a class="nav-link" href="logout_exam">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-power" viewBox="0 0 16 16">
+                                    <path d="M7.5 1v7h1V1h-1z" />
+                                    <path
+                                        d="M3 8.812a4.999 4.999 0 0 1 2.578-4.375l-.485-.874A6 6 0 1 0 11 3.616l-.501.865A5 5 0 1 1 3 8.812z" />
+                                </svg>
+                                <small class="fw-semibold">Logout</small></a>
+                       
+                    </li>
+  
+                </ul>
+      
+             
+      
+            </div>
+        </div>
+    </nav>
+
+    
+    <div class="container">
+        <h6>last Login &nbsp; {{llgn}}</h6>
+        <div class="row">
+            <div class="col-sm-1"></div>
+            <div class="col-sm-8">
+                <div class="details pt-5 text-center">
+                <p class="h6">Welcome to the &nbsp; {{exm_name}}</p>
+                
+                <p class="h6">Examination is Scheduled on <span id="examDate">{{exm_ftm}}</span></p>
+                <p class="h6" id="timeOver">{{mssg}}</p>
+                <p class="h6" id="demo"></p>
+                </div>
+            </div>
+        </div>
+            <div >
+                <table class="table table-borderless table-sm table-hover" id="questionsDisplay">
+                    <thead class="bg-secondary text-white">
+                        <tr class="text-center align-middle">
+                            
+                            <th>Sl_No</th>
+                            <th>Examination Name</th>
+                            <th>Date</th>
+                            <th>Result</th>
+                           
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+                        {% for m in emexdt %}
+                        <tr>
+                            
+                            
+                            <td class="text-center">{{m.sno}}</td>
+                            <td class="text-center">{{m.enm}}</td>
+                            <td class="text-center">{{m.edt}}</td>
+                            <td class="text-center">{{m.res}}</td>
+                            
+                           
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        
+
+
+    </div>
+
+    
+        
+            
+       
+
+    
+
+    <!-- ========================== SCRIPT TAGS =================================-->
+    <script src="assets/bootstrap-5.2.1-dist/js/bootstrap.js"></script>
+    <script src="js/setupExam.js"></script>
+</body>
+
+</html>

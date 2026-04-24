@@ -1,0 +1,37 @@
+#tableContainer {
+  overflow: auto;
+  height: 400px;
+}
+
+td,
+th {
+  width: 100px;
+}
+
+table {
+  table-layout: fixed;
+}
+
+td:first-child,
+th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+td:nth-child(2),
+th:nth-child(2) {
+  position: sticky;
+  left: 100px;
+  z-index: 1;
+}
+
+thead tr th {
+  position: sticky;
+  top: 0;
+}
+
+th:first-child,
+th:nth-child(2) {
+  z-index: 2;
+}

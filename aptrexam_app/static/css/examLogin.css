@@ -1,0 +1,34 @@
+body {
+    background-image: linear-gradient(to right, #F5FFF9 , #EBEEEC);
+}
+
+.sub-head {
+    letter-spacing: 3px;
+    word-spacing: 25px;
+}
+
+.custom-div {
+    height: 32em;
+    border-radius: 1rem;
+    background-color: #ededed;
+    opacity: 0.75;
+    font-size: 0.7rem;
+    font-weight: 600; 
+}
+
+.dashboard-col {
+    background-color: #EDEDED;
+    border-radius: 0.5rem;
+}
+
+.dashboard-col p {
+    padding-top: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0rem;
+    margin-left: 10px;
+}
+
+.dashboard-col img {
+    padding-bottom: 10px;
+}

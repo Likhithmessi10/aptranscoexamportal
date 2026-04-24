@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Bank</title>
+
+    <!-- Bootstrap 5 links -->
+    <link href="assets/bootstrap-5.2.1-dist/css/bootstrap.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/adminPaper.css">
+
+
+</head>
+
+<body>
+
+    <div class="container mt-2">
+        <div class="row">
+            
+            <div class="col-8"></div>
+            <div class="col-3 mt-2 d-flex justify-content-end">
+
+                <div id="userDetails">
+                    <ul>
+                        <li>{{udt.user_name}}</li>
+                        <li style="font-size: 0.7rem;">{{udt.designation_id}}</li>
+                    </ul>
+                </div>
+
+                <div id="logout">
+                    <a href="logout_exam" style="text-decoration: none;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                            class="bi bi-power" viewBox="0 0 16 16">
+                            <path d="M7.5 1v7h1V1h-1z" />
+                            <path
+                                d="M3 8.812a4.999 4.999 0 0 1 2.578-4.375l-.485-.874A6 6 0 1 0 11 3.616l-.501.865A5 5 0 1 1 3 8.812z" />
+                        </svg>
+                        Logout</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+  
+    <div class="container">
+        <div class="row">
+            <div class="col-12 mt-3">
+                <h3 class="text-center">Result</h3>
+                <h4 class = "text-center">{{exm_name}}</h4>
+                <!-- SVG Menu bar -->
+                <div class="container-fluid mt-3">
+
+                    <div class="row">
+                        <div class="col-sm-6"></div>
+                        <div class="col-sm-6">
+                            <ul class="nav nav-pills d-flex justify-content-end" id="ordersToolbar" role="tablist">
+
+                                
+
+                                
+
+                                <li class="nav-item" role="presentation">
+                                    <div class="input-group w-100">
+                                        <span class="input-group-text" id="basic-addon1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                                fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                                <path
+                                                    d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z">
+                                                </path>
+                                            </svg>
+                                        </span>
+                                        <input type="text" class="form-control" placeholder="Search"
+                                            aria-label="Input group example" aria-describedby="basic-addon1">
+                                    </div>
+                                </li>
+
+                                <li class="nav-item" role="presentation">
+                                    <a href="addUser.html" class="nav-link active" id="increment-count" type="button">
+
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"
+                                            fill="currentColor" class="bi bi-file-earmark-plus" viewBox="0 0 16 16">
+                                            <path
+                                                d="M8 6.5a.5.5 0 0 1 .5.5v1.5H10a.5.5 0 0 1 0 1H8.5V11a.5.5 0 0 1-1 0V9.5H6a.5.5 0 0 1 0-1h1.5V7a.5.5 0 0 1 .5-.5z" />
+                                            <path
+                                                d="M14 4.5V14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h5.5L14 4.5zm-3 0A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4.5h-2z" />
+                                        </svg>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="save-transfer-tab" data-bs-toggle="tab"
+                                        data-bs-target="#save-transfer-tab-pane" type="button" role="tab"
+                                        aria-controls="save-transfer-tab-pane" aria-selected="false">
+                                        <svg width="12" height="13" viewBox="0 0 56 57" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M1 50.5V6C1 3.23858 3.23858 1 6 1H37.4289C38.755 1 40.0268 1.52678 40.9645 2.46447L53.0355 14.5355C53.9732 15.4732 54.5 16.745 54.5 18.0711V50.5C54.5 53.2614 52.2614 55.5 49.5 55.5H6C3.23858 55.5 1 53.2614 1 50.5Z"
+                                                stroke="currentColor" stroke-width="2" />
+                                            <rect x="11" y="14" width="30" height="8" fill="currentColor" />
+                                            <circle cx="26.5" cy="35.5" r="7.5" fill="currentColor" />
+                                        </svg>
+
+                                    </a>
+                                </li>
+                            
+                            </ul>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div id="tableDisplay" class="mt-3">
+                    <form method='get' action='#'>
+                        
+                    <table class="table table-borderless table-sm table-hover" id="questionsDisplay">
+                        <thead class="bg-secondary text-white">
+                            <tr class="align-middle">
+                                
+                                <th>Sl_No</th>
+                                <th>ID No</th>
+                                <th>Name</th>
+                                <th>Designation</th>
+                                <th>Mobile</th>
+                                <th>Company</th>
+                                <th>Result</th>
+                                
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+                            {% for c in rdt %}
+                            <tr>
+                                
+                                
+                                <td >{{c.sno}}</td>
+                                <td>{{c.uid}}</td>
+                                <td>{{c.user_name}}</td>
+                                <td>{{c.designation_id}}</td>
+                                <td>{{c.mobile_num}}</td>
+                                <td>{{c.comp_id}}</td>
+                                <td>{{c.res}}</td>
+                                
+                                
+                               
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

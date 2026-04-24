@@ -1,0 +1,156 @@
+/* STYLING FROM IN LEAVE HTML */
+
+/* FIXING NAV BAR ON THE TOP */
+
+.affix {
+    top: 0;
+    width: 100%;
+    z-index: 9999 !important;
+}
+
+
+
+/* END - FIXING NAV BAR ON THE TOP */
+
+.container-body {
+
+    margin-top: 80px;
+    margin-bottom: 50px;
+}
+
+/* CHANGING jumbotron-form */
+
+.jumbotron-form {
+    padding-top: 30px;
+    padding-bottom: 30px;
+    margin-bottom: 30px;
+    color: inherit;
+    background-color: #5DD39E;
+}
+
+.jumbotron-form h1,
+.jumbotron-form .h1 {
+    color: inherit;
+}
+
+.jumbotron-form p {
+    margin-bottom: 15px;
+    font-size: 21px;
+    font-weight: 200;
+}
+
+.jumbotron-form>hr {
+    border-top-color: #d5d5d5;
+}
+
+.container .jumbotron-form,
+.container-fluid .jumbotron-form {
+    padding-right: 15px;
+    padding-left: 15px;
+    border-radius: 6px;
+}
+
+.jumbotron-form .container {
+    max-width: 100%;
+}
+
+@media screen and (min-width: 768px) {
+    .jumbotron-form {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+    .container .jumbotron-form,
+    .container-fluid .jumbotron-form {
+        padding-right: 60px;
+        padding-left: 60px;
+    }
+
+    .jumbotron-form h1,
+    .jumbotron-form .h1 {
+        font-size: 63px;
+    }
+}
+
+/* END OF CHANGING jumbotron-form*/
+
+
+
+
+.text {
+
+    text-align: center;
+}
+
+
+
+input[type=text],
+input[type=date],
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+}
+
+label {
+    padding: 8px 8px 8px 0;
+    display: inline-block;
+}
+
+input[type=submit] {
+    background-color: #000000;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    float: left;
+}
+
+input[type=submit]:hover {
+    background-color: #45a049;
+}
+
+#shadow {
+    background-color: #348AA7;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.icon-bar {
+
+    background-color: black;
+}
+
+#inputEmail {
+    padding-left: 30px;
+    background: url("img/User.png") no-repeat left;
+    background-size: 20px;
+    background-color: white;
+    
+}
+
+#inputPassword {
+    padding-left: 30px;
+    background: url("img/password_filled.png") no-repeat left;
+    background-size: 20px;
+    background-color: white;
+}
+
+
+.container .jumbotron,
+.container-fluid .jumbotron {
+    border-radius: 20px;
+    
+}
+
+.bg-color {
+    color: #348AA7;
+}
+
+
+
+
+/* END OF STYLING FROM IN LEAVE HTML */

@@ -1,0 +1,306 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/iconLogo/multi-color-logo-1.ico" type="image/x-icon">
+    <title>Dashboard | Training Assessment</title>
+
+
+    <!-- Bootstrap 5 links -->
+    <link href="{% static 'assets/bootstrap-5.2.1-dist/css/bootstrap.css'%}" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/resize.css'%}">
+    <link rel="stylesheet" href="{% static 'css/examHome.css'%}">
+    <link rel="stylesheet" href="{% static 'css/newStyles.css'%}">
+    <link rel="stylesheet" href="{% static 'css/trngAssmnt.css'%}">
+</head>
+
+<body>
+
+    <!--TOP NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-sm bg-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#"><img src="{% static 'img/iconLogo/multi-color-logo-1.png'%}" alt="APTRANSCO"
+                    width="50" height="50" /></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+      
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+      
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Training Assessment</a>
+                    </li>
+      
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="quest_add">Question Bank</a>
+                    </li>
+      
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="#">Users</a>
+                    </li>
+      
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="#">Results</a>
+                    </li>
+      
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="#">Mock Test</a>
+                    </li>
+                </ul>
+      
+                <div class="d-flex justify-content-end">
+                    <ul class="navbar-nav me-auto mb-2 mb-md-0 d-flex justify-content-end">
+      
+                        <li>
+                            <div class="me-3" id="userDetails">
+                                <ul>
+                                    <li style="font-size: 0.7rem;">{{udt.user_name}}</li>
+                                    <li style="font-size: 0.6rem;">{{udt.designation_id}}</li>
+                                </ul>
+                            </div>
+                        </li>
+      
+      
+                        <!-- Profile Dropdown -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" role="button">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                    class="bi bi-person-circle" viewBox="0 0 16 16">
+                                    <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+                                    <path fill-rule="evenodd"
+                                        d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
+                                </svg>
+                            </a>
+      
+                        </li>
+      
+                        <li class="nav-item"><a class="nav-link" href="#">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                    class="bi bi-gear" viewBox="0 0 16 16">
+                                    <path
+                                        d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
+                                    <path
+                                        d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
+                                </svg>
+                            </a></li>
+                        <li>
+                            <div class="mt-1" id="logout">
+                                <a href="logout_exam" style="text-decoration: none; font-size: 0.7rem; font-weight: 600;">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                        class="bi bi-power" viewBox="0 0 16 16">
+                                        <path d="M7.5 1v7h1V1h-1z" />
+                                        <path
+                                            d="M3 8.812a4.999 4.999 0 0 1 2.578-4.375l-.485-.874A6 6 0 1 0 11 3.616l-.501.865A5 5 0 1 1 3 8.812z" />
+                                    </svg>
+                                    Logout</a>
+                            </div>
+                        </li>
+      
+                    </ul>
+                </div>
+      
+             
+      
+            </div>
+        </div>
+    </nav>
+
+
+       
+
+          <div id="sidebar">
+
+            <div class="d-flex justify-content-end">
+                <a href="javascript:void(0)" id="expandSR" class="closebtn" onclick="openNav()"
+                style="text-decoration: none;">⬅️</a>
+                <a href="javascript:void(0)" id="collapseSR" class="closebtn" onclick="closeNav()"
+                style="text-decoration: none;">➡️</a>
+            </div>
+            <div class="container-fluid" id="addModule">
+                <h6>last Login &nbsp; {{llgn}}</h6>
+                <div class="col-sm-12 bg-light shadow-light mt-3 border border-success rounded-2 border-opacity-25 transco-form">
+                    <form class="row g-2 mx-3 my-2" method="post">
+                        {%csrf_token%}
+                                <div class="row g-3 mt-4">
+                
+                                    <h6>New Examination</h6>
+                
+                                    <div class="col-7">
+                                        {{form.exam_name.errors}} 
+                                            <label class="form-label" for={{form.exam_name.id_for_label}}>Examination Name</label>
+                                        {{form.exam_name}}
+                                    </div>
+                        
+                                    <div class="col-5">
+                                        {{form.exam_date.errors}} 
+                                            <label class="form-label" for={{form.exam_date.id_for_label}}>Examination Date</label>
+                                            {{form.exam_date}}
+                                    </div>
+                        
+                                    <div class="col-4">
+                                        {{form.from_time.errors}}
+                                            <label class="form-label"for={{form.from_time.id_for_label}}>Starting Time</label>
+                                            {{form.from_time}}
+                                    </div>
+                        
+                                    <div class="col-2">
+                                        {{form.dur_h.errors}}
+                                            <label class="form-label"for={{form.from_time.id_for_label}}>Duration</label>
+                                            {{form.dur_h}}
+                                    </div>  
+                                    <div class="col-2">
+                                        {{form.dur_m.errors}}
+                                            <label class="form-label"for={{form.from_time.id_for_label}}>.</label>
+                                            {{form.dur_m}}
+                                    </div>
+                        
+                                    <div class="col-2">
+                                        
+                                        {{form.quest_number.errors}}
+                                        <label class="form-label" for={{form.quest_number.id_for_label}}>Questions</label>
+                                        {{form.quest_number}}
+                                        
+                                    </div>
+                                    <!--div class="col-2">
+                                        
+                                        {{form.pass_mark.errors}}
+                                            <label class="form-label" for={{form.pass_mark.id_for_label}}>Pass Mark</label>
+                                            {{form.pass_mark}}
+                                    
+                                </div-->
+                
+                                    <div class="col-12">
+                                    <button class="btn btn-secondary w-25 mb-4 mt-3" style="margin-left: 35%;">Save</button></div>
+                                </div>
+                    </form>
+                </div>
+            </div>            
+            <div id="dragbar"></div>
+          </div>
+          
+          <div id="main" class="px-0">
+            
+                <form method='get'>
+                    {%csrf_token%}
+                    <div id="tableContainer" >
+                        <table class="table table-sm table-light text-center align-middle">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="text-nowrap" >S No</th>                           
+                                    <th style = "width:190px" class = "text-start" >Name of Examination</th>
+                                    <th >Date</th>
+                                    <th>Questions</th>
+                                    <th colspan="2">Results</th>
+                                    <th>Edit</th>
+                                    
+                                            
+                                    <th colspan="2x`">Participants</th>
+                                    <th colspan="2">Faculty</th>
+                                    <th colspan="2">Nodal Officer</th>
+                                    <th colspan="3">Set Question Paper</th>
+                                    
+                                    
+                                </tr>
+                                <tr>
+                                    <th class="text-nowrap" ></th>                           
+                                    <th style = "width:190px" class = "text-start" ></th>
+                                    <th ></th>
+                                    <th></th>
+                                    <th colspan="2">Res&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;view</th>
+                                    <th></th>
+                                    
+                                            
+                                    <th colspan="2x`">Count&nbsp;&nbsp;|&nbsp;&nbsp;Add</th>
+                                    <th colspan="2">Count&nbsp;&nbsp;|&nbsp;&nbsp;Add</th>
+                                    <th colspan="2">Count&nbsp;&nbsp;|&nbsp;&nbsp;Add</th>
+                                    <th colspan="3">Q.C|Qb.C|Add</th>   
+                                </tr>
+                            </thead>
+        
+                            <tbody class="">
+                                
+                                {% for e in edt%}
+                                <tr>
+                                    <td >{{e.sno}}</td>
+                                    
+                                   
+                                        <td style = "width:190px" class = "text-start">{{e.enm}}</td>
+                                        <td class="text-nowrap">{{e.dat}}</td>
+                                        
+                                        <td class="text-center">{{e.qno}}</td>
+                                        <td class="bg-bisque-light text-center">1/{{e.expu}}</td>
+                                        <td class="bg-bisque-light"><button class="btn" type = "submit" name = {{e.rsv}}><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-earmark-spreadsheet" viewBox="0 0 16 16">
+                                            <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2zM9.5 3A1.5 1.5 0 0 0 11 4.5h2V9H3V2a1 1 0 0 1 1-1h5.5v2zM3 12v-2h2v2H3zm0 1h2v2H4a1 1 0 0 1-1-1v-1zm3 2v-2h3v2H6zm4 0v-2h3v1a1 1 0 0 1-1 1h-2zm3-3h-3v-2h3v2zm-7 0v-2h3v2H6z"/>
+                                        </svg></button></td>
+
+                                        {% if e.compl == 1 %}
+                                        <td><button class="btn" type = "submit" name = {{e.exe}}><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                                            <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
+                                          </svg></button></td>
+                                        
+                                        
+                                   
+                                    <td class="bg-blue-light text-center">{{e.expu}}</td>
+                                    <td class="bg-blue-light"><button class="btn" type = "submit" name = {{e.pua}}><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                                    </svg></button></td>
+                                    <td class="bg-grey-light text-center">{{e.exfc}}</td>
+                                    <td class="bg-grey-light"><button class="btn" type = "submit" name = {{e.fca}}><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                                    </svg></button></td>
+
+                                    <td class="bg-bisque-light text-center">{{e.exnu}}</td>
+                                    <td class="bg-bisque-light"><button class="btn" type = "submit" name = {{e.noa}}><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                                    </svg></button></td>
+
+                                    <td class="bg-orange-light text-center">{{e.exmo}}</td>
+                                    <td class="bg-orange-light text-center">{{e.exqs}}</td>
+                                    <td class="bg-orange-light"><button class="btn" type = "submit" name = {{e.moa}}><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                                    </svg></button></td>
+        
+                                    
+                                    {% endif %}
+                                   
+                                </tr>
+                                {% endfor %} 
+                            </tbody>
+                        </table>
+                    </div>
+                  
+                  </form>
+            
+            </div>
+
+
+
+
+
+<script src="{% static 'js/optrDBresize.js'%}"></script>
+<script src="{% static 'assets/bootstrap-5.2.1-dist/js/bootstrap.js'%}"></script>
+<script src="{% static 'js/adminPaper.js'%}"></script>
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,454 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="shortcut icon" href="{% static 'img/iconLogo/multi-color-logo-1.ico'%}" type="image/x-icon">
+        <title>Add Q Bank</title>
+    
+    
+        <!-- Bootstrap 5 links -->
+    
+        <link href="{% static 'assets/bootstrap-5.2.1-dist/css/bootstrap.css'%}" rel="stylesheet">
+        
+    
+        <link rel="stylesheet" href="{% static 'css/newStyles.css'%}">
+        <link rel="stylesheet" href="{% static 'css/examHome.css'%}">
+        <link rel="stylesheet" href="{% static 'css/resize.css'%}">
+    
+    </head>
+
+<body>
+    
+    <!--TOP NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-sm bg-light shadow-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"><img src="{% static 'img/iconLogo/multi-color-logo-1.png'%}" alt="APTRANSCO"
+                width="50" height="50" /></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+  
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+  
+            <ul class="navbar-nav me-auto mb-2 mb-md-0">
+  
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="exam_manage">Training Assessment</a>
+                </li>
+  
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="#">Question Bank</a>
+                </li>
+  
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="exam_manage">Users</a>
+                </li>
+  
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="exam_manage">Results</a>
+                </li>
+  
+                <!--li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="mockTest.html">Mock Test</a>
+                </li-->
+            </ul>
+  
+            <div class="d-flex justify-content-end">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0 d-flex justify-content-end">
+  
+                    <li>
+                        <div class="me-3" id="userDetails">
+                            <ul>
+                                <li style="font-size: 0.7rem;">{{udt.user_name}}</li>
+                                <li style="font-size: 0.6rem;">{{udt.designation_id}}</li>
+                            </ul>
+                        </div>
+                    </li>
+  
+  
+                    <!-- Profile Dropdown -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" role="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                class="bi bi-person-circle" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+                                <path fill-rule="evenodd"
+                                    d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
+                            </svg>
+                        </a>
+  
+                    </li>
+  
+                    <li class="nav-item"><a class="nav-link" href="#">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                class="bi bi-gear" viewBox="0 0 16 16">
+                                <path
+                                    d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
+                                <path
+                                    d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
+                            </svg>
+                        </a></li>
+                    <li>
+                        <div class="mt-1" id="logout">
+                            <a href="logout_exam" style="text-decoration: none; font-size: 0.7rem; font-weight: 600;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-power" viewBox="0 0 16 16">
+                                    <path d="M7.5 1v7h1V1h-1z" />
+                                    <path
+                                        d="M3 8.812a4.999 4.999 0 0 1 2.578-4.375l-.485-.874A6 6 0 1 0 11 3.616l-.501.865A5 5 0 1 1 3 8.812z" />
+                                </svg>
+                                Logout</a>
+                        </div>
+                    </li>
+  
+                </ul>
+            </div>
+  
+         
+  
+        </div>
+    </div>
+    </nav>
+
+    <div class="container-fluid" style="margin-top: 0px;"> 
+        <div class="row">
+            <div class="" id="sidebar"> 
+                
+                <div class="d-flex justify-content-end">
+                    <a href="javascript:void(0)" id="expandSR" class="closebtn" onclick="openNav()"
+                    style="text-decoration: none;">⬅️</a>
+                <a href="javascript:void(0)" id="collapseSR" class="closebtn" onclick="closeNav()"
+                    style="text-decoration: none;">➡️</a>
+                </div>
+
+                <div class="container-fluid" id="addModule">
+                    <h6>last Login &nbsp; {{llgn}}</h6>
+                    <div class="col-sm-12 bg-light shadow-light mt-3 border border-success rounded-2 border-opacity-25 transco-form">
+                        
+                        <form class="row g-2 mx-3 my-2"  method="post" style="height: 450px; overflow-y: auto; scrollbar-width: none; ">
+
+                            
+    
+                            
+
+                            
+
+                            {%csrf_token%}
+                            <div class="col-sm-12">
+                                {% if edit == 0 %}
+                                <h4 class="text-center">Add Question</h4>
+                                {% endif %}
+                                {% if edit == 1 %}
+                                <h4 class="text-center">Edit Question</h4>
+                                {% endif %}
+                                <h6 class="text-center">{{b_name}}</h6>
+                            </div>
+                            <div class="row mt-3">
+                                <div class="col-sm-4">
+                                     {{form.catrgy.errors}} 
+                             <label for={{form.catrgy_id.id_for_label}}>Category</label>
+                                    {{form.catrgy_id}}     
+                                </div>
+                                <div class="col-sm-4">
+                                    {{form.subj_id.errors}}
+                             <label for={{form.subj_id.id_for_label}}>Subject</label>
+                                    {{form.subj_id}}     
+                                </div>
+                                
+                                <!--div class="col-sm-4">
+                                    {{form.topic_id.errors}} 
+                             <label for={{form.topic_id.id_for_label}}>Topic</label>
+                                    {{form.exam_id}}     
+                                </div>
+                                <div class="col-sm-4">
+                                    {{form.type_id.errors}} 
+                             <label for={{form.type_id.id_for_label}}>Question Type</label>
+                                    {{form.type_id}}     
+                                </div-->
+    
+                                    
+                                    
+                                    
+    
+                                    
+                            </div>
+                            
+                                {{form.question.errors}}
+                                <label for={{form.question.id_for_label}}>Question :<span id="qNumber"></span> </label>
+                                {{form.question}}    
+                            
+                            
+                                 {{form.choice_a.errors}} 
+                             <label for={{form.choice_a.id_for_label}}>A :</label>
+                              {{form.choice_a}}  
+                           
+                            
+                                 {{form.choice_b.errors}} 
+                             <label for={{form.choice_b.id_for_label}}>B :</label>
+                                {{form.choice_b}}  
+                            
+                                 {{form.choice_c.errors}} 
+                             <label for={{form.choice_c.id_for_label}}>C :</label>
+                                {{form.choice_c}}   
+                            
+                                 {{form.choice_d.errors}} 
+                             <label for={{form.choice_d.id_for_label}}>D :</label>
+                                {{form.choice_d}}  
+                            
+                            
+                                 
+                            <div class="d-flex justify-content-start mt-3">
+                                <label for={{form.answer.id_for_label}}>Answer</label>
+                                 
+                                
+                                    {% for checkbox in form.answer %}
+                                    <label class="ms-5" style="float: left;">
+                                    {{ checkbox}} 
+                                        </label>
+                                {% endfor %}
+                                {{form.answer.errors}} 
+                                </div>
+                            
+                            <div class="d-flex justify-content-start mt-3">
+                                    <label for={{form.mandt.id_for_label}}>Mandatary</label>
+                                     
+                                    
+                                        {% for checkbox in form.mandt %}
+                                        <label class="ms-5" style="float: left;">
+                                        {{ checkbox}} 
+                                            </label>
+                                    {% endfor %}
+                                </div>
+                            
+                            
+                            
+                            <div class="btn-container mt-3">
+                                <button  class="btn btn-sm btn-secondary mt-3 w-25 btn-center">Save</button>
+                            </div>
+    
+    
+                        </form>
+                    </div>
+                </div>
+
+                <div id="dragbar"></div>
+            </div>
+
+            <div id="main">
+
+                    <div class="modal-cotainer">
+                        <!-- Button trigger modal -->
+                        <div class="container mt-3">
+                            <div class="row">
+                                <div class="col-2"></div>
+                                <div class="col-6">
+                                    <h6 class="text-center">Question Banks</h6>
+                                </div>
+                                <div class="col-4">
+                                    <form method="get">
+                                        <div class="col-12 d-flex justify-content-end">
+                                            <button id="modalButton" type="button"
+                                                class="btn btn-sm btn-custom mb-3" data-bs-toggle="modal"
+                                                data-bs-target="#exampleModal" aria-hidden="true">
+                                                New Question Bank
+                                            </button>
+                                        </div>
+                                     </form>
+                                </div>
+                        </div>
+                        
+                        
+                        <!-- Modal -->
+                        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden= "true">
+                          <div class="modal-dialog">
+                            <div class="modal-content">
+                              <div class="modal-header">
+                                <h1 class="modal-title fs-6" id="exampleModalLabel">New Question Bank</h1>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                              </div>
+                              <form method="post">
+                                {%csrf_token%}
+                              <div class="modal-body">
+                                {{form1.qb_name.errors}}
+                                <label for={{form1.qb_name.id_for_label}}>Question Bank<span id="qNumber"></span> </label>
+                                {{form1.qb_name}}  
+                              </div>
+                              <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                <button type="submit" class="btn btn-custom">Save</button>
+                              </div>
+                            </form>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Modal 2 -->
+                       
+                        
+                    </div>
+
+                    <div class="">
+                        <form method="post">
+                            {%csrf_token%}
+                            <div class="table-responsive" style="height: 200px;">
+
+                        <table class="table table-striped table-light text-center" >
+                            <thead class="bg-light sticky-top">
+                                <tr>
+                                    <th class="text-nowrap">S No</th>
+                                    <th class="text-start" >Question Bank Name</th>
+                                    <th>No of Questions</th>
+                                    <th>View</th>
+                                </tr>
+                            </thead>
+            
+                            <tbody>  
+                                {% for q in qbdt %}        
+                                <tr>
+                                    <td>{{q.sno}}</td>
+                                    <td class="text-start">{{q.name}}</td>
+                                    <td>{{q.cnt}}</td>
+                                    <td ><button class="btn" type = "submit" name = {{q.vwb}}><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+                                        <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
+                                        <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z"/>
+                                      </svg></button></td>
+                                    
+                                    <!--td><button type = "submit" name = {{q.edb}} ><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                                        <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
+                                      </svg></button>
+                                    </td>
+                                    <td><a id="liveToastBtn3"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                        <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                                      </svg></a></td-->
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table></div>
+
+                        <div class="table-responsive" style="height: 250px;">
+
+                    
+
+                        <table  class="table table-sm table-success table-striped"  >
+                            <caption class="caption-top text-center fs-6 sticky-top bg-light text-dark">{{b_name}}&nbsp; Question Bank</caption>
+                            <thead class="sticky-top-2">
+                                <tr>
+                                    <th class="text-nowrap">S No</th>
+                                    <th>Question</th>
+                                    <th>Subject</th>
+                                    <th>Category</th>
+                                    <th>Mandatory</th>
+                                    
+                                    <th>Edit</th>
+                                    <th>Delete</th>
+                                </tr>
+                            </thead>
+                            <tbody class="">
+                                {% for qb in qb_qdt %}
+                                <tr>
+                                    <td>{{qb.sno}}</td>
+                                    <td>{{qb.question}}</td>
+                                    <td>{{qb.subj_id}}</td>
+                                    <td>{{qb.catrgy_id}}</td>
+                                    <td>{{qb.mandt}}</td>
+                                    <td><button class="btn" type = "submit" name = {{qb.ed_id}}><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                                        <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
+                                      </svg></button>
+                                    </td>
+
+                                    
+                                    <td><button class="btn" type = "submit" name = {{qb.del_id}}>
+                                        
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5zm3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0V6z"/>
+                                        <path fill-rule="evenodd" d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1v1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z"/>
+                                    </svg></a>
+                                    </td>
+                                    
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table></div>
+                    </form>
+
+                    
+                        <!-- ========= NOTIFICATIONS =========== -->
+                        <div aria-live="polite" aria-atomic="true" class="position-relative">
+
+                            <div class="toast-container  position-fixed bottom-0 end-0 p-3">
+                                <!-- ====== TOAST-1 ======== -->
+                                <div id="liveToast3" class="toast align-items-center text-bg-dark">
+                                    <div class="d-flex">
+                                    <div class="toast-body">
+                                        Question Bank deleted successfully.
+                                    </div>
+                                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                    </div>
+                                </div>
+            
+                                <!-- ====== TOAST-1 ======== -->
+                                <div id="liveToast4" class="toast align-items-center text-bg-dark">
+                                    <div class="d-flex">
+                                    <div class="toast-body">
+                                        Question deleted successfully.
+                                    </div>
+                                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                    </div>
+                                </div>
+
+                                <!-- ====== TOAST-1 ======== -->
+                                <div id="liveToast7" class="toast align-items-center text-bg-dark">
+                                    <div class="d-flex">
+                                    <div class="toast-body">
+                                        Question Bank saved successfully
+                                    </div>
+                                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                                    </div>
+                                </div>
+            
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                      
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========================== SCRIPT TAGS =================================-->
+    
+
+    <script src="{% static 'js/setupExam.js'%}"></script>
+
+    <script src="{% static 'js/optrDBresize.js'%}"></script>
+    <script src="{% static 'assets/bootstrap-5.2.1-dist/js/bootstrap.js'%}"></script>
+    <script>
+        // var modalName = document.getElementsByClassName("modal-fare")[0].getAttribute("name");
+        // var nameTrue = "true";
+        // if (modalName == nameTrue) {
+        //     document.getElementsByClassName("modal-fare")[0].setAttribute("id", "exampleModal");
+        // };
+        
+
+        function myFunction() {
+            document.getElementById("modalButton").click();
+        }
+
+    </script>
+    
+</body>
+
+</html>

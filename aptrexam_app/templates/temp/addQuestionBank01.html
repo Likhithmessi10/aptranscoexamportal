@@ -1,0 +1,333 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Exam | Home</title>
+    
+    
+        <!-- Bootstrap 5 links -->
+        <link href="{% static 'assets/bootstrap-5.2.1-dist/css/bootstrap.css'%}" rel="stylesheet">
+        <link rel="stylesheet" href="{% static 'css/newStyles.css'%}">
+        <link rel="stylesheet" href="{% static 'css/examHome.css'%}">
+        
+        <script>
+        
+
+            var myOl = document.querySelector("#newelement");
+            var select = document.querySelector("#selectQtnBank");
+            
+            select.addEventListener("change", function(event){
+            
+              // Create a new Li element
+              function newInput () {
+              let newInput = document.createElement("input");
+              newInput.classList.add('form-control');
+              newInput.setAttribute("id", "newInputValue")
+              myOl.appendChild( newInput ); 
+            }
+            
+              // Remove Input function
+              function removeInput () {
+                document.getElementById("newInputValue").remove();
+            }
+            
+            let option;
+            
+              switch( event.target.value )
+              {
+                  case "0":
+                      // Do stuff in case of the first option
+                      option = newInput();
+                      break;
+                      case "1":
+                      // Do stuff in case of the first option
+                      option = removeInput();
+                      break;
+                      case "2":
+                      // Do stuff in case of the first option
+                      option = removeInput();
+                      break;
+              }
+            
+            
+            });
+             </script>
+    
+    </head>
+
+<body>
+    
+    <!--TOP NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-sm bg-light fixed-top shadow-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="examLoginDB.html"><img src="img/iconLogo/multi-color-logo-1.png" alt="APTRANSCO"
+                width="50" height="50" /></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+  
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+  
+            <ul class="navbar-nav me-auto mb-2 mb-md-0">
+  
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="trngAssessment.html">Training Assessment</a>
+                </li>
+  
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="addQuestionBank.html">Question Bank</a>
+                </li>
+  
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="addUser.html">Users</a>
+                </li>
+  
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="results.html">Results</a>
+                </li>
+  
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="mockTest.html">Mock Test</a>
+                </li>
+            </ul>
+  
+            <div class="d-flex justify-content-end">
+                <ul class="navbar-nav me-auto mb-2 mb-md-0 d-flex justify-content-end">
+  
+                    <li>
+                        <div class="me-3" id="userDetails">
+                            <ul>
+                                <li style="font-size: 0.7rem;">Mr. Rajesh Kumar</li>
+                                <li style="font-size: 0.6rem;">Assistant Engineer</li>
+                            </ul>
+                        </div>
+                    </li>
+  
+  
+                    <!-- Profile Dropdown -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" role="button">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor"
+                                class="bi bi-person-circle" viewBox="0 0 16 16">
+                                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+                                <path fill-rule="evenodd"
+                                    d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
+                            </svg>
+                        </a>
+  
+                    </li>
+  
+                    <li class="nav-item"><a class="nav-link" href="#">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                class="bi bi-gear" viewBox="0 0 16 16">
+                                <path
+                                    d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
+                                <path
+                                    d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
+                            </svg>
+                        </a></li>
+                    <li>
+                        <div class="mt-1" id="logout">
+                            <a href="index.html" style="text-decoration: none; font-size: 0.7rem; font-weight: 600;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                    class="bi bi-power" viewBox="0 0 16 16">
+                                    <path d="M7.5 1v7h1V1h-1z" />
+                                    <path
+                                        d="M3 8.812a4.999 4.999 0 0 1 2.578-4.375l-.485-.874A6 6 0 1 0 11 3.616l-.501.865A5 5 0 1 1 3 8.812z" />
+                                </svg>
+                                Logout</a>
+                        </div>
+                    </li>
+  
+                </ul>
+            </div>
+  
+         
+  
+        </div>
+    </div>
+    </nav>
+
+    <div class="container-fluid d-flex align-items-start container-main">
+
+        <div class="nav flex-column nav-pills me-3 button-tabs-2" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+          <button class="nav-link active" id="v-pills-new-tab" data-bs-toggle="pill" data-bs-target="#v-pills-new" type="button" role="tab" aria-controls="v-pills-new" aria-selected="true">New</button>
+          <button class="nav-link" id="v-pills-view-tab" data-bs-toggle="pill" data-bs-target="#v-pills-view" type="button" role="tab" aria-controls="v-pills-view" aria-selected="false">View</button>
+        </div>
+
+        <div class="tab-content" id="v-pills-tabContent">
+
+          <div class="tab-pane fade show active" id="v-pills-new" role="tabpanel" aria-labelledby="v-pills-new-tab" tabindex="0">            
+
+                <div class="container mx-5 ">
+
+                    <div class="col-sm-6 bg-light shadow-light mt-3 border border-success rounded-2 border-opacity-25 transco-form">
+                        <form class="row g-3 mx-5 my-2" id="addModule" action="submit">
+
+                            <div class="col-sm-8">
+                                <h6>Create Question Bank</h6>
+                            </div>
+    
+                            <div class="col-sm-12 mt-0">
+                                <label for="name">Question Bank Name </label>
+                                <select id="selectQtnBank" class="form-select">
+                                    <option disabled selected>Choose...</option>
+
+                                    <option value=0>New</option>
+                                    {% for c in qbdt%}
+                                    <option value={{c.id}}>{{c.name}}</option>
+                                    {%endfor%}
+                                </select>
+                            </div>
+
+                            <div id="newelement"></div>
+
+                            
+                            <h6 class="mt-4">Subjects</h6>   
+    
+                            <div class="col-sm-2 mt-1">
+                                <input type="checkbox" class="form-check-input"> 
+                                <label class="form-check-label">Subject 1</label>
+                            </div>
+
+                            <div class="col-sm-2 mt-1">
+                                <input type="checkbox" class="form-check-input"> 
+                                <label class="form-check-label">Subject 2</label>
+                            </div>
+
+                            <div class="col-sm-2 mt-1">
+                                <input type="checkbox" class="form-check-input"> 
+                                <label class="form-check-label">Subject 3</label>
+                            </div>
+
+                            <div class="col-sm-2 mt-1">
+                                <input type="checkbox" class="form-check-input"> 
+                                <label class="form-check-label">Subject 4</label>
+                            </div>
+
+                            <div class="col-sm-2 mt-1">
+                                <input type="checkbox" class="form-check-input"> 
+                                <label class="form-check-label">Subject 5</label>
+                            </div>
+
+                            <div class="col-sm-2 mt-1">
+                                <input type="checkbox" class="form-check-input"> 
+                                <label class="form-check-label">Subject 2</label>
+                            </div>
+
+                            <h6 class="mt-3">Difficulty level</h6>
+
+                            <div class="col-sm-4 mt-0">
+                                <label for="company">Complex</label>
+                                <input type="text" class="form-control">
+                            </div>
+    
+                            <div class="col-sm-4 mt-0">
+                                <label for="company">Moderate</label>
+                                <input type="text" class="form-control">
+                            </div>
+    
+                            <div class="col-sm-4 mt-0">
+                                <label for="company">Easy</label>
+                                <input type="text" class="form-control">
+                            </div>
+                            
+                            <div class="btn-container mt-3 mb-3">
+                                <a href="trngAssessment.html" class="btn btn-sm btn-secondary mt-3 w-25 btn-center" style="margin-left: 35%;">Save</a>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+                
+                      
+          </div>
+
+          <div class="tab-pane fade" id="v-pills-view" role="tabpanel" aria-labelledby="v-pills-view-tab" tabindex="0">
+            <h6 class="text-center">Question Banks</h6>
+            <table class="table table-bordered table-light text-center ms-5">
+                <thead class="bg-light">
+                    <tr>
+                        <th>Question Bank Name</th>
+                        <th>No of Questions</th>
+                        <th colspan="6">Subjects</th>
+                    </tr>
+                </thead>
+
+                <tbody class="popup-rows">          
+                    <tr>
+                        <td>Orientation Program</td>
+                        <td>100</td>
+                        <td>Subject 1</td>
+                        <td>Subject 2</td>
+                        <td>Subject 3</td>
+                        <td>Subject 4</td>
+                        <td>Subject 5</td>
+                        <td>Subject 6</td>                        
+                    </tr>
+                    
+                </tbody>
+            </table>
+          </div>
+
+        </div>
+    </div>
+    
+    <!-- ========================== SCRIPT TAGS =================================-->
+    <script src="{% static 'assets/bootstrap-5.2.1-dist/js/bootstrap.js'%}"></script>
+    
+
+<script>
+        
+
+var myOl = document.querySelector("#newelement");
+var select = document.querySelector("#selectQtnBank");
+
+select.addEventListener("change", function(event){
+
+  // Create a new Li element
+  function newInput () {
+  let newInput = document.createElement("input");
+  newInput.classList.add('form-control');
+  newInput.setAttribute("id", "newInputValue")
+  myOl.appendChild( newInput ); 
+}
+
+  // Remove Input function
+  function removeInput () {
+    document.getElementById("newInputValue").remove();
+}
+
+let option;
+
+  switch( event.target.value )
+  {
+      case "0":
+          // Do stuff in case of the first option
+          option = newInput();
+          break;
+          case "1":
+          // Do stuff in case of the first option
+          option = removeInput();
+          break;
+          case "2":
+          // Do stuff in case of the first option
+          option = removeInput();
+          break;
+  }
+
+
+});
+ </script>
+</body>
+
+</html>
